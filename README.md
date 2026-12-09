@@ -15,6 +15,9 @@ bootstraps a workspace, dispatches the sub-agent for the current state, and enfo
 with `scripts/state.py`. Each agent starts from a curated reading list (`literature/common.md` plus
 its role file) and is told to search arXiv/INSPIRE for more and follow citations.
 
+The **v1 public scoring contract** (data, metric, no-GENIE guardrails) is **[BENCHMARK.md](BENCHMARK.md)**.
+The loop may grow the corpus; the frozen scoreboard is the ten seed corpus ids in that file.
+
 ## Installation and setup
 
 Requirements (all present on the Fermilab `sbnd` interactive nodes, EL9):
@@ -24,15 +27,21 @@ Requirements (all present on the Fermilab `sbnd` interactive nodes, EL9):
   - the flux and reweight auxiliary files (`mva_aux`)
   - the makedf dataframes v1 (`df_mc`, `df_data`, about 36 GB on `/pnfs/sbnd/scratch`; scratch can be purged, so remake them with `measurement/grid/production.sh` if needed)
   - the seed measurement results (`seed_results`), or set `seed_results: rerun` to rerun the four seed measurements from the dataframes (about 15 min)
-- `git`, plus access to the two GitHub repositories
+- `git`, plus access to the model and measurement GitHub repositories (this fork
+  clones [wjdanswjddl/enrico-model](https://github.com/wjdanswjddl/enrico-model) and
+  [wjdanswjddl/enrico-measurement](https://github.com/wjdanswjddl/enrico-measurement);
+  upstream is [gputnam/enrico-model](https://github.com/gputnam/enrico-model) and
+  [gputnam/enrico-measurement](https://github.com/gputnam/enrico-measurement))
 - [Claude Code](https://claude.com/claude-code) (`npm install -g @anthropic-ai/claude-code`), logged in
 - Disk: about 3 GB per run workspace (clones, model build, venv, corpus, plots), plus about 0.8 GB per model version (every model file is kept)
 
 Steps:
-1. Clone this repo: `git clone https://github.com/<owner>/enrico-orchestrate.git orchestrate && cd orchestrate`
-2. Edit `loop.yaml`:
-   - set `github_owner` (the model and measurement repos are cloned from `https://github.com/<owner>/enrico-{model,measurement}.git`)
-   - optionally set the data paths, `python`, `workers` and `runs_dir`
+1. Clone this repo: `git clone https://github.com/wjdanswjddl/enrico-orchestrate.git orchestrate && cd orchestrate`
+2. `loop.yaml` already sets `github_owner: wjdanswjddl`, so bootstrap clones
+   `https://github.com/wjdanswjddl/enrico-{model,measurement}.git` at `model_ref` /
+   `measurement_ref` (`master`). Optionally edit data paths, `python`, `workers` and
+   `runs_dir`. Do not point `github_owner` at `gputnam` unless you intend to clone
+   upstream read-only.
 3. Check that the dataframe inputs are readable:
    `ls $(python3 scripts/config.py df_mc) | head; ls $(python3 scripts/config.py seed_results)`
 4. Optionally test the bootstrap on its own: `scripts/bootstrap.sh test1` (about 2–5 min). It creates `runs/test1/`.
@@ -100,7 +109,10 @@ scratch/              theorist trial comparisons (predict.sh --trial)
 **Comparisons.** The model prediction is computed by applying each measurement's own `signal()` and
 `truth()` to nuflow's final-state particles (`measurement/xsec/xsec/genpred.py`). It uses the same
 flux as the data (data-POT-weighted, ν–e constrained ME FHC flux, 0–100 GeV) and is normalised per
-nucleon. χ² values use the full covariance over bins with fractional uncertainty below 100%.
+nucleon. χ² values use the full covariance over bins with fractional uncertainty below 100% (v1
+metric in [BENCHMARK.md](BENCHMARK.md); also report median |pull| and the integrated
+normalisation. Full-cov χ² can be large because of Peelle's pertinent puzzle — that is
+documented, not a reason to replace χ² in v1).
 
 **The agents never see another generator's prediction.**
 - The corpus contains only data and the model under study.
@@ -130,6 +142,7 @@ nucleon. χ² values use the full covariance over bins with fractional uncertain
 | `scripts/config.py [key]` | all | read `loop.yaml` (`LOOP_CONFIG=<file>` overrides) |
 
 ## Related documentation
+- [BENCHMARK.md](BENCHMARK.md): v1 open-source de-novo benchmark (frozen data, metric, guardrails)
 - `measurement/measurements/AUTHORING.md`: the rules for a new measurement (existing dataframe
   columns only, a signal definition the generator can compute, closure)
 - `measurement/xsec/xsec/corpus.py`: the corpus format

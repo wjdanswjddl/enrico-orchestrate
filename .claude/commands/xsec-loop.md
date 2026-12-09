@@ -45,7 +45,8 @@ from here.
      Bash timeout set to 600000 ms (it takes about 2–5 min), then read the log tail.
      It clones `model/` and `measurement/` from GitHub into `runs/<run-id>/` on the branch `loop/<run-id>`.
      It then creates the Python environment, builds and tests the model, seeds the corpus with the
-     existing MINERvA measurements, and writes the v0 comparison and plots.
+     v1 frozen benchmark measurements (`loop.yaml` `seed_measurements`; see `BENCHMARK.md`), and
+     writes the v0 comparison and plots.
   3. If bootstrap fails, show the error to the user and stop. Do not patch the clones yourself.
 - **Resume.** Use `WS=runs/<run-id>` and run `python3 scripts/state.py show $WS`.
   - If `state.json` has a `current` step, it was interrupted, e.g. by a usage limit or a crash.
