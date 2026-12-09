@@ -13,6 +13,10 @@ Implemented by `loop.yaml` `seed_measurements`, `measurement/xsec/xsec/corpus.py
 `.claude/settings.json`. Changing any of those for a published score is a new benchmark
 version, not a silent tweak.
 
+Bootstrap clones this fork’s remotes (`github_owner: wjdanswjddl` →
+`enrico-model` / `enrico-measurement`, ref `master`). Gray Putnam’s
+`gputnam/enrico-model` and `gputnam/enrico-measurement` remain upstream.
+
 ## Data (v1)
 
 MINERvA open-data **ME FHC νμ on CH only** (1.057e21 POT, ⟨Eν⟩ ≈ 6 GeV). Four analysis
