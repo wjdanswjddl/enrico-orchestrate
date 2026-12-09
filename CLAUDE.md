@@ -3,7 +3,8 @@
 Closed-loop agentic iteration between a neutrino-interaction model (`nuflow`, repo enrico-model) and
 MINERvA open-data cross-section measurements (repo enrico-measurement). Entry point: the `/xsec-loop`
 slash command (`.claude/commands/xsec-loop.md`); sub-agents in `.claude/agents/`; workspace scripts in
-`scripts/`; reading lists in `literature/`; see README.md for the data model.
+`scripts/`; reading lists in `literature/`; see README.md for the data model and
+**BENCHMARK.md** for the v1 public scoring contract (seed data, χ²/ndf, no GENIE).
 
 - Run workspaces live in `runs/<run-id>/` (git-ignored): `model/` and `measurement/` clones on branch
   `loop/<run-id>`, `corpus/`, `results/`, `model_out/`, `decisions/`, `reports/`, `history.md`,

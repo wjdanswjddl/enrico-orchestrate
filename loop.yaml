@@ -21,6 +21,12 @@ df_mc: /pnfs/sbnd/scratch/users/gputnam/MvA-Loop/df/v2/me_fhc_mc
 df_data: /pnfs/sbnd/scratch/users/gputnam/MvA-Loop/df/v2/me_fhc_data
 # Seed measurement results (*_xsec.pkl, layout <measurement>/v1/...); "rerun" re-runs them from the DFs
 seed_results: /exp/sbnd/data/users/gputnam/MvA-Loop/seed_results
+# v1 frozen benchmark set (BENCHMARK.md). Four analysis directories → ten corpus ids:
+#   ccinc_2d_me_fhc
+#   ccqelike_3d_me_fhc
+#   ccqelike_3d_le_me_fhc
+#   ccpip_me_fhc_{tpi,thetapi,pmu,pzmu,ptmu,thetamu,q2}
+# Do not add NOvA/T2K/uB or drop a seed here without bumping the benchmark version.
 seed_measurements: ccinc_2d_me_fhc ccqelike_3d_me_fhc ccqelike_3d_le_me_fhc ccpip_me_fhc
 
 # Workers for the measurement event loop

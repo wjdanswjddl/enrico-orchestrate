@@ -2,6 +2,8 @@
 # Create a run workspace: clone model/ and measurement/ from GitHub (branch loop/<run-id>), set up
 # python, build the model, seed the corpus with the existing measurements and make the v0 comparison.
 #   scripts/bootstrap.sh <run-id>
+# Seed set = v1 frozen benchmark (BENCHMARK.md; loop.yaml seed_measurements). Do not add extra
+# measurements here; experimentalist additions during a run are not part of that contract.
 set -euo pipefail
 ORCH=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 RUN=${1:?usage: bootstrap.sh <run-id>}

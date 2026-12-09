@@ -15,6 +15,9 @@ bootstraps a workspace, dispatches the sub-agent for the current state, and enfo
 with `scripts/state.py`. Each agent starts from a curated reading list (`literature/common.md` plus
 its role file) and is told to search arXiv/INSPIRE for more and follow citations.
 
+The **v1 public scoring contract** (data, metric, no-GENIE guardrails) is **[BENCHMARK.md](BENCHMARK.md)**.
+The loop may grow the corpus; the frozen scoreboard is the ten seed corpus ids in that file.
+
 ## Installation and setup
 
 Requirements (all present on the Fermilab `sbnd` interactive nodes, EL9):
@@ -100,7 +103,10 @@ scratch/              theorist trial comparisons (predict.sh --trial)
 **Comparisons.** The model prediction is computed by applying each measurement's own `signal()` and
 `truth()` to nuflow's final-state particles (`measurement/xsec/xsec/genpred.py`). It uses the same
 flux as the data (data-POT-weighted, ν–e constrained ME FHC flux, 0–100 GeV) and is normalised per
-nucleon. χ² values use the full covariance over bins with fractional uncertainty below 100%.
+nucleon. χ² values use the full covariance over bins with fractional uncertainty below 100% (v1
+metric in [BENCHMARK.md](BENCHMARK.md); also report median |pull| and the integrated
+normalisation. Full-cov χ² can be large because of Peelle's pertinent puzzle — that is
+documented, not a reason to replace χ² in v1).
 
 **The agents never see another generator's prediction.**
 - The corpus contains only data and the model under study.
@@ -130,6 +136,7 @@ nucleon. χ² values use the full covariance over bins with fractional uncertain
 | `scripts/config.py [key]` | all | read `loop.yaml` (`LOOP_CONFIG=<file>` overrides) |
 
 ## Related documentation
+- [BENCHMARK.md](BENCHMARK.md): v1 open-source de-novo benchmark (frozen data, metric, guardrails)
 - `measurement/measurements/AUTHORING.md`: the rules for a new measurement (existing dataframe
   columns only, a signal definition the generator can compute, closure)
 - `measurement/xsec/xsec/corpus.py`: the corpus format
